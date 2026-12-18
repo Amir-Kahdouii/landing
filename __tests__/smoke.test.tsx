@@ -20,7 +20,9 @@ describe("Comprehensive Landing Page Hub Smoke Test (Issue 05)", () => {
       // 1. Hero Section
       const mainHeading = screen.getByRole("heading", { level: 1 });
       expect(mainHeading).toBeInTheDocument();
-      expect(mainHeading).toHaveTextContent("امیر کاهدویی");
+      expect(mainHeading).toHaveTextContent("Amir Kahdouii");
+      expect(screen.queryByText("این ویدیوها چطور به سایت می‌رسن؟")).not.toBeInTheDocument();
+      expect(screen.queryByText("قبل از شروع پروژه")).not.toBeInTheDocument();
 
       // 2. Social Channels Grid Section
       const socialSection = screen.getByRole("region", {
@@ -40,7 +42,7 @@ describe("Comprehensive Landing Page Hub Smoke Test (Issue 05)", () => {
       });
       expect(aboutSection).toBeInTheDocument();
       const aboutHeading = screen.getByRole("heading", {
-        name: /درباره امیر کاهدویی/i,
+        name: /درباره من/i,
       });
       expect(aboutHeading).toBeInTheDocument();
 
@@ -48,7 +50,7 @@ describe("Comprehensive Landing Page Hub Smoke Test (Issue 05)", () => {
       const footer = screen.getByRole("contentinfo");
       expect(footer).toBeInTheDocument();
       expect(
-        screen.getByText(/تمامی حقوق برای امیر کاهدویی محفوظ است/i)
+        screen.getByText(/تمامی حقوق برای امیر کهدویی محفوظ است/i)
       ).toBeInTheDocument();
     });
 
@@ -90,7 +92,7 @@ describe("Comprehensive Landing Page Hub Smoke Test (Issue 05)", () => {
 
       // Title & Description
       const titleObj = metadata.title as { default: string; template: string };
-      expect(titleObj?.default || metadata.title).toContain("امیر کاهدویی");
+      expect(titleObj?.default || metadata.title).toContain("امیر کهدویی");
       expect(metadata.description).toBeTruthy();
 
       // OpenGraph
@@ -105,7 +107,7 @@ describe("Comprehensive Landing Page Hub Smoke Test (Issue 05)", () => {
 
       const ogImages = og.images as Array<{ url: string; alt?: string }>;
       expect(ogImages.length).toBeGreaterThan(0);
-      expect(ogImages[0].url).toBe("/og-image.svg");
+      expect(ogImages[0].url).toBe("/og-image.png");
 
       // Twitter Card
       const twitter = metadata.twitter as Record<string, unknown>;
@@ -116,5 +118,19 @@ describe("Comprehensive Landing Page Hub Smoke Test (Issue 05)", () => {
       expect(twitter.description).toBeTruthy();
       expect(Array.isArray(twitter.images)).toBe(true);
     });
+  });
+});
+
+describe("Project enquiries", () => {
+  it("connects navigation, the primary action, and the contact methods", () => {
+    render(<Home />);
+    const menu = screen.getByRole("navigation", {name: "منوی اصلی"});
+    for (const link of menu.querySelectorAll("a")) {
+      expect(document.querySelector(link.hash)).toBeInTheDocument();
+    }
+    expect(screen.getByRole("link", {name: "گفت‌وگو درباره پروژه"})).toHaveAttribute("href", "#contact");
+    const contact = document.getElementById("contact")!;
+    expect(contact.querySelector("a[href^='mailto:']")).toBeInTheDocument();
+    expect(contact.querySelector("a[href*='linkedin.com']")).toBeInTheDocument();
   });
 });

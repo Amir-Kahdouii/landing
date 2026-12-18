@@ -59,3 +59,22 @@ export function GitHubIcon({ className, ...props }: React.SVGProps<SVGSVGElement
     </svg>
   );
 }
+
+export function InstagramIcon({ className, ...props }: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25"
+      className={className || "size-4"} aria-hidden="true" {...props}>
+      <rect x="2" y="2" width="20" height="20" rx="6" />
+      <circle cx="12" cy="12" r="4.6" />
+      <circle cx="18" cy="6" r="1.3" stroke="none" fill="currentColor" />
+    </svg>
+  );
+}
+
+export const socialIcons = {
+  instagram: InstagramIcon,
+  youtube: YouTubeIcon,
+  telegram: TelegramIcon,
+  linkedin: LinkedInIcon,
+  github: GitHubIcon,
+};

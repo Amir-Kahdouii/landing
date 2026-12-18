@@ -20,12 +20,12 @@ describe("Site Configuration Environment Variables Integration", () => {
     delete process.env.NEXT_PUBLIC_SITE_URL;
 
     const config = getSiteConfig();
-    expect(config.name).toBe("امیر کاهدویی");
-    expect(config.title).toBe("توسعه‌دهنده نرم‌افزار، تولیدکننده محتوا و مربی مهندسی");
-    expect(config.avatar.src).toBe("/avatar.svg");
+    expect(config.name).toBe("امیر کهدویی");
+    expect(config.title).toBe("Software Engineer");
+    expect(config.avatar.src).toBe("/amir-portrait.webp");
     expect(config.socials.youtube.url).toBe("https://youtube.com/@amirkahdouii");
     expect(config.socials.telegram.url).toBe("https://t.me/amirkahdouii");
-    expect(config.socials.linkedin.url).toBe("https://linkedin.com/in/amirkahdouii");
+    expect(config.socials.linkedin.url).toBe("https://linkedin.com/in/amir-mahdi-kahdouii");
     expect(config.socials.github?.url).toBe("https://github.com/amir-kahdouii");
     expect(config.footer?.contactEmail).toBe("contact@amirkahdouii.com");
   });
@@ -72,6 +72,29 @@ describe("Site Configuration Environment Variables Integration", () => {
     expect(config.socials.linkedin.handle).toBe("in/customlinkedin");
     expect(config.socials.github?.url).toBe("https://github.com/customgithub");
     expect(config.socials.github?.handle).toBe("customgithub");
+  });
+
+  it("derives Instagram from Telegram unless configured independently", () => {
+    delete process.env.NEXT_PUBLIC_INSTAGRAM_URL;
+    delete process.env.NEXT_PUBLIC_INSTAGRAM_HANDLE;
+    process.env.NEXT_PUBLIC_TELEGRAM_HANDLE = "@example";
+    expect(getSiteConfig().socials.instagram).toMatchObject({
+      url: "https://www.instagram.com/example/", handle: "@example",
+    });
+    process.env.NEXT_PUBLIC_INSTAGRAM_HANDLE = "photos";
+    expect(getSiteConfig().socials.instagram?.url).toBe("https://www.instagram.com/photos/");
+    process.env.NEXT_PUBLIC_INSTAGRAM_URL = "https://instagram.com/custom";
+    process.env.NEXT_PUBLIC_INSTAGRAM_LABEL = "آلبوم من";
+    process.env.NEXT_PUBLIC_INSTAGRAM_STAT = "کلیپ";
+    process.env.NEXT_PUBLIC_INSTAGRAM_DESC = "ویدیوهای من";
+    const config = getSiteConfig();
+    expect(config.socials.instagram).toEqual({
+      url: "https://instagram.com/custom", handle: "photos",
+      label: "آلبوم من", stat: "کلیپ", description: "ویدیوهای من",
+    });
+    expect(config.footer?.links).toContainEqual(expect.objectContaining({
+      href: "https://instagram.com/custom", icon: "instagram",
+    }));
   });
 
   it("loads featured videos directly from data/featured-videos.json", () => {

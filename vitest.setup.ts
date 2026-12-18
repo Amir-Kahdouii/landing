@@ -16,3 +16,7 @@ vi.mock('next/font/local', () => ({
     style: { fontFamily: 'Vazirmatn' },
   }),
 }));
+
+// jsdom exposes <dialog> without its native visibility methods.
+HTMLDialogElement.prototype.showModal ??= function () { this.open = true; };
+HTMLDialogElement.prototype.close ??= function () { this.open = false; };

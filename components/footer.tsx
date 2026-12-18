@@ -1,7 +1,7 @@
 import * as React from "react";
 import { Mail } from "lucide-react";
 import { SiteConfig, siteConfig as defaultSiteConfig } from "@/lib/site-config";
-import { YouTubeIcon, TelegramIcon, LinkedInIcon, GitHubIcon } from "@/components/icons";
+import { YouTubeIcon, TelegramIcon, InstagramIcon, LinkedInIcon, GitHubIcon } from "@/components/icons";
 import { cn } from "@/lib/utils";
 
 export interface FooterProps {
@@ -17,6 +17,7 @@ function getLinkIcon(iconName?: string, label?: string) {
   if (normalized.includes("telegram") || normalized.includes("تلگرام")) {
     return TelegramIcon;
   }
+  if (normalized.includes("instagram") || normalized.includes("اینستاگرام")) return InstagramIcon;
   if (normalized.includes("linkedin") || normalized.includes("لینکدین")) {
     return LinkedInIcon;
   }

@@ -43,3 +43,9 @@ export function formatToman(value: number): string {
 export function faPercent(value: number, digits = 0): string {
   return `${fa(value.toFixed(digits))}٪`;
 }
+
+/** Public files need the same path prefix as the static Pages export. */
+export function publicAsset(src: string) {
+  const base = process.env.NEXT_PUBLIC_BASE_PATH?.trim().replace(/^\/+|\/+$/g, "");
+  return base && /^\/(?!\/)/.test(src) ? `/${base}${src}` : src;
+}

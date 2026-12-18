@@ -1,31 +1,24 @@
 @import "tailwindcss";
 
 :root {
-  color-scheme: light;
-
-  /* Minimalist Light Palette (تم روشن مینیمال) */
-  --background: oklch(0.985 0.005 85);
-  --foreground: oklch(0.2 0.01 60);
-  --card: oklch(1 0 0 / 75%);
-  --card-foreground: oklch(0.2 0.01 60);
-  --popover: oklch(1 0 0 / 95%);
-  --popover-foreground: oklch(0.2 0.01 60);
-  --primary: oklch(0.22 0.02 240);
-  --primary-foreground: oklch(0.985 0.005 85);
-  --secondary: oklch(0.95 0.01 220 / 70%);
-  --secondary-foreground: oklch(0.2 0.01 60);
-  --muted: oklch(0.96 0.006 85);
-  --muted-foreground: oklch(0.48 0.015 60);
-  --accent: oklch(0.93 0.02 220);
-  --accent-foreground: oklch(0.2 0.01 60);
-  --destructive: oklch(0.55 0.2 25);
-  --success: oklch(0.52 0.13 160);
-  --warning: oklch(0.62 0.14 70);
-  --border: oklch(0.2 0.01 60 / 12%);
-  --input: oklch(0.2 0.01 60 / 20%);
-  --ring: oklch(0.45 0.06 230);
-  --brand: oklch(0.55 0.18 240);
-  --brand-foreground: oklch(0.985 0 0);
+  color-scheme: dark;
+  --background: #191817;
+  --foreground: #faf6ef;
+  --card: #282623;
+  --card-foreground: var(--foreground);
+  --primary: #f8dca6;
+  --primary-foreground: #231e17;
+  --secondary: #322e29;
+  --secondary-foreground: var(--foreground);
+  --muted: #37332d;
+  --muted-foreground: #c8c3ba;
+  --accent: #514434;
+  --accent-foreground: var(--foreground);
+  --border: #ead3aa36;
+  --input: #ead3aa66;
+  --ring: #ffe6b7;
+  --brand: #f4d49e;
+  --brand-foreground: var(--primary-foreground);
 
   /* Shape, borders, and glassmorphism tokens */
   --radius: 1rem;

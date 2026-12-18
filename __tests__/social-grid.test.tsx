@@ -86,12 +86,15 @@ describe("Frosted Glass Social Channels Grid (Issue 03)", () => {
       expect(screen.queryByText(siteConfig.socials.github!.label)).not.toBeInTheDocument();
     });
 
-    it("renders a 2-column responsive grid layout for 4 social channels", () => {
-      const { container } = render(<SocialGrid config={siteConfig} />);
-      const grid = container.querySelector(".grid");
-      expect(grid).toBeInTheDocument();
-      expect(grid).toHaveClass("sm:grid-cols-2");
-      expect(grid).not.toHaveClass("lg:grid-cols-4");
+    it("includes Instagram alongside the other four channels", () => {
+      render(<SocialGrid config={siteConfig} />);
+      const instagram = siteConfig.socials.instagram!;
+      expect(screen.getAllByRole("listitem")).toHaveLength(5);
+      const link = screen.getByRole("link", { name: /اینستاگرام/ });
+      expect(link).toHaveAttribute("href", instagram.url);
+      expect(link).toHaveTextContent(instagram.handle);
+      expect(link).toHaveTextContent(instagram.description!);
+      expect(link).toHaveTextContent(instagram.stat!);
     });
   });
 

@@ -7,12 +7,12 @@ describe("Typed Site Configuration & Hero Showcase (Issue 02)", () => {
   describe("Site Configuration Contract", () => {
     it("exports a valid and complete siteConfig schema", () => {
       expect(siteConfig).toBeDefined();
-      expect(siteConfig.name).toBe("امیر کاهدویی");
+      expect(siteConfig.name).toBe("امیر کهدویی");
       expect(siteConfig.title).toBeTruthy();
       expect(siteConfig.bio).toBeTruthy();
       expect(siteConfig.avatar).toBeDefined();
       expect(siteConfig.avatar.src).toBeTruthy();
-      expect(siteConfig.avatar.alt).toContain("امیر کاهدویی");
+      expect(siteConfig.avatar.alt).toContain("امیر کهدویی");
 
       // Primary Call to Action buttons
       expect(siteConfig.primaryCta).toBeDefined();
@@ -35,7 +35,7 @@ describe("Typed Site Configuration & Hero Showcase (Issue 02)", () => {
       render(<HeroSection config={siteConfig} />);
 
       // Name must be rendered as heading
-      const heading = screen.getByRole("heading", { name: siteConfig.name, level: 1 });
+      const heading = screen.getByRole("heading", { name: "Amir Kahdouii", level: 1 });
       expect(heading).toBeInTheDocument();
 
       // Title/Headline and Bio must be visible
@@ -68,6 +68,7 @@ describe("Typed Site Configuration & Hero Showcase (Issue 02)", () => {
       const customConfig = {
         ...siteConfig,
         name: "تست کاهدویی",
+        heroName: undefined,
         title: "مهندس ارشد نرم‌افزار",
         bio: "توضیحات آزمایشی برای بررسی تفکیک‌پذیری پیکربندی",
         primaryCta: {
